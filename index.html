@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="الموقع الرسمي لسيرفر FiveM — معلومات، قوانين، وعدد اللاعبين المباشر" />
+    <title>Mid Night | سيرفر FiveM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="assets/logo.png" type="image/png" />
+  </head>
+  <body>
+    <div class="bg-video" aria-hidden="true">
+      <video id="bg-video" autoplay muted loop playsinline poster="assets/logo.png"></video>
+      <div class="bg-video-overlay"></div>
+    </div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="header" id="top">
+      <nav class="nav container">
+        <a class="brand" href="#top">
+          <span class="brand-mark" id="brand-mark">M</span>
+          <span class="brand-text" id="brand-name">Mid Night</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#status">الحالة</a></li>
+          <li><a href="#about">عن السيرفر</a></li>
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#join">كيف تدخل</a></li>
+          <li><a href="#rules">القوانين</a></li>
+          <li><a href="#faq">أسئلة</a></li>
+          <li><a href="#team">الفريق</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" id="nav-discord" href="#" target="_blank" rel="noopener">ديسكورد</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <img class="hero-logo" id="hero-logo" src="assets/logo.png" alt="Mid Night" width="160" height="160" />
+        <div class="hero-badge" id="hero-badge">
+          <span class="pulse"></span>
+          <span id="hero-status-text">جاري التحميل...</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">Mid Night</h1>
+        <p class="hero-tagline" id="hero-tagline">حيث يهتم الظلام بالقصة</p>
+
+        <div class="hero-stats card glass" id="hero-stats">
+          <div class="stat">
+            <span class="stat-value" id="stat-players">—</span>
+            <span class="stat-label">لاعبون الآن</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-max">—</span>
+            <span class="stat-label">الحد الأقصى</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-queue">0</span>
+            <span class="stat-label">طابور الانتظار</span>
+          </div>
+          <div class="stat stat-wide">
+            <span class="stat-value stat-mono" id="stat-hostname">—</span>
+            <span class="stat-label">اسم السيرفر في القائمة</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="btn-connect" type="button">اتصل الآن</button>
+          <button class="btn btn-ghost btn-lg" id="btn-copy" type="button">نسخ الرابط</button>
+          <a class="btn btn-ghost btn-lg" id="btn-discord-hero" href="#" target="_blank" rel="noopener">ديسكورد</a>
+        </div>
+        <p class="hero-hint" id="connect-hint"></p>
+      </section>
+
+      <section class="section" id="status">
+        <div class="container">
+          <div class="section-head">
+            <h2>حالة السيرفر المباشرة</h2>
+            <p class="muted">يتم التحديث تلقائياً كل <span id="refresh-interval">15</span> ثانية</p>
+          </div>
+
+          <div class="status-grid">
+            <article class="card glass status-card">
+              <div class="status-row">
+                <span>الحالة</span>
+                <strong id="live-status" class="status-pill offline">غير متصل</strong>
+              </div>
+              <div class="status-row">
+                <span>الخريطة / Gametype</span>
+                <strong id="live-gametype">—</strong>
+              </div>
+              <div class="status-row">
+                <span>الإصدار</span>
+                <strong id="live-version">—</strong>
+              </div>
+              <div class="status-row">
+                <span>آخر تحديث</span>
+                <strong id="live-updated">—</strong>
+              </div>
+            </article>
+
+            <article class="card glass players-card">
+              <div class="players-head">
+                <h3>اللاعبون المتصلون</h3>
+                <span class="muted" id="players-count-label">0 لاعب</span>
+              </div>
+              <ul class="players-list" id="players-list">
+                <li class="players-empty muted">لا يوجد لاعبون أو السيرفر غير متصل</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="config-warning card warn hidden" id="config-warning">
+            ⚠️ أضف <code>cfxJoinCode</code> في ملف <code>config.js</code> لعرض البيانات المباشرة.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="about">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="about-title">عن السيرفر</h2>
+          </div>
+          <div class="about-content card glass" id="about-content"></div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <h2>مميزات السيرفر</h2>
+            <p class="muted">كل ما يميز تجربتك عن غيرها</p>
+          </div>
+          <div class="features-grid" id="features-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="join">
+        <div class="container">
+          <div class="section-head">
+            <h2>كيف تنضم؟</h2>
+            <p class="muted">أربع خطوات وتبدأ قصتك</p>
+          </div>
+          <ol class="steps" id="steps-list"></ol>
+        </div>
+      </section>
+
+      <section class="section" id="rules">
+        <div class="container">
+          <div class="section-head">
+            <h2>القوانين</h2>
+            <p class="muted">اقرأها قبل اللعب — مخالفتها تعرضك للعقوبة</p>
+          </div>
+          <div class="rules-grid" id="rules-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <h2>أسئلة شائعة</h2>
+          </div>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </section>
+
+      <section class="section" id="team">
+        <div class="container">
+          <div class="section-head">
+            <h2>فريق الإدارة</h2>
+          </div>
+          <div class="team-grid" id="team-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt hidden" id="gallery-section">
+        <div class="container">
+          <div class="section-head">
+            <h2>معرض الصور</h2>
+          </div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> <span id="footer-name">Mid Night</span> — غير تابع لـ Rockstar أو FiveM رسمياً</p>
+        <div class="socials" id="socials"></div>
+      </div>
+    </footer>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+
+    <script src="js/app.js" type="module"></script>
+  </body>
+</html>
